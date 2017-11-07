@@ -11,3 +11,9 @@ Save kube docker id:
 ```shell
 kubeid=$(docker ps | egrep kube-manager | egrep -v pause | awk '{print $1}')
 ```
+
+Restart all contrail services in one go:
+
+```shell
+for pod_name in `kubectl get pods -n kube-system -o wide | grep contrail | awk '{print $1}'`; do for serv in `kubectl exec -it  $pod_name -n kube-system -- contrail-status | awk '{print $1}' | egrep -v == `; do servic=$(echo -n $serv | head -c -1); echo $pod_name $servic restarting ; kubectl exec -it  $pod_name -n kube-system -- service $servic restart; done  ; done
+```
