@@ -27,6 +27,6 @@ Manually run contrail-kube-manager:
 Manually restart all service in contrail container:
 
 ```shell
-for a in `contrail-status  | awk '{print $1}' | egrep -v ==`; do servic=$(echo -n $a | head -c -1); service  $servic restart; done\
+for a in `contrail-status  | awk '{print $1}' | egrep -v ==`; do servic=$(echo -n $a | head -c -1); service  $servic restart; done
 ```
 
