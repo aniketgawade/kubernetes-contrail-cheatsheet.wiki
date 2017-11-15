@@ -23,3 +23,10 @@ Manually run contrail-kube-manager:
 ```shell
 /usr/bin/python /usr/bin/contrail-kube-manager -c /etc/contrail/contrail-kubernetes.conf
 ```
+
+Manually restart all service in contrail container:
+
+```shell
+for a in `contrail-status  | awk '{print $1}' | egrep -v ==`; do servic=$(echo -n $a | head -c -1); service  $servic restart; done\
+```
+
